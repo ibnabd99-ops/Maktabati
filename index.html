@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتبتي الشخصية</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتبتي">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--t:#0f766e;--td:#134e4a;--a:#d97706;--i:#4f46e5;--bg:#f6f8f8;--l:#e2e8f0;--tx:#1e293b;--mu:#64748b}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--td);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
+.hd{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:20px}small{color:#99d5cf;font-size:12px}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:8px 12px;background:#0d6b63;color:#fff;font-weight:700;font-size:13px}
+button.p{background:var(--a)}
+main{max-width:1000px;margin:auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--l)}
+.tabs button{background:none;color:var(--mu);padding:12px 4px}
+.tabs button.on{color:#fff}
+.box{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px;margin-top:12px}
+#q{width:100%;padding:12px 14px;border:2px solid #99d5cf;border-radius:12px;font-size:16px;outline-color:var(--t)}
+#ban{margin-top:8px;padding:9px;border-radius:10px;font-size:13px;font-weight:700;text-align:center}
+#ban.ok{background:#ecfdf5;color:#065f46}#ban.no{background:#fffbeb;color:#92400e}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.fl button{background:#f1f5f9;color:var(--mu);border-radius:99px;padding:5px 11px;font-weight:500}
+.fl button.on{background:var(--t);color:#fff;font-weight:700}
+select{padding:5px 9px;border-radius:99px;border:1px solid var(--l);background:#f1f5f9}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:12px}
+.c{background:#fff;border:1px solid var(--l);border-top:5px solid var(--t);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.c.wishlist{border-top-color:var(--a)}.c.borrowed{border-top-color:var(--i)}
+.r{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.bd{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e2e8f0}
+.bd.a{background:#fef3c7;color:#92400e}.bd.i{background:#e0e7ff;color:#3730a3}
+.c h3{font-size:17px}.au{color:var(--mu);font-size:14px}
+.dt{background:#f8fafc;border-radius:10px;padding:8px;font-size:13px;line-height:1.7}
+.nt{font-size:12px;color:#94a3b8;font-style:italic}
+.ac{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:8px;margin-top:auto}
+.ac button{background:#f1f5f9;color:var(--tx);padding:6px 10px}
+.ac .mv{background:#ecfdf5;color:#065f46}
+#emp{text-align:center;padding:36px 12px;color:var(--mu);border:2px dashed #cbd5e1;border-radius:14px;margin-top:12px;display:none}
+#emp .r{justify-content:center;margin-top:12px}
+#md{position:fixed;inset:0;background:#0f172a99;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:9}
+#md.on{display:flex}
+form{background:#fff;border-radius:16px;width:100%;max-width:500px;padding:18px;display:grid;gap:10px}
+form label{font-size:13px;font-weight:700;display:grid;gap:4px}
+form input,form select,form textarea{padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#dup{display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:9px;font-size:13px}
+#to{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;background:#1e293b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+#to.on{opacity:1}
+.hid{display:none!important}
+#net{font-size:11px;background:#0d6b63;padding:2px 8px;border-radius:99px}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<div><h1>📚 مكتبتي الشخصية <span id="net">يعمل بدون إنترنت ✓</span></h1><small>كتبك ومشترياتك وإعاراتك في مكان واحد</small></div>
+<div class="r" style="gap:6px;flex-wrap:wrap">
+<button onclick="exp('csv')">تصدير Excel</button>
+<button onclick="exp('json')">نسخة احتياطية</button>
+<button onclick="$('imp').click()">استيراد</button>
+<input type="file" id="imp" accept=".csv,.json" class="hid">
+<button id="lgo" class="hid" onclick="cloudOut()">خروج</button>
+<button class="p" onclick="openM()">+ إضافة كتاب</button>
+</div></div></header>
+
+<main>
+<div class="tabs" id="tabs">
+<button data-t="library" class="on" style="background:var(--t)">📚 المكتبة (<span id="n-library">0</span>)</button>
+<button data-t="wishlist">🛒 الشراء (<span id="n-wishlist">0</span>)</button>
+<button data-t="borrowed">🤝 الاستعارة (<span id="n-borrowed">0</span>)</button>
+</div>
+
+<div class="box">
+<input id="q" type="search" placeholder="هل تملك الكتاب؟ ابحث بالاسم أو المؤلف أو الرف أو المستعير">
+<div id="ban" class="hid"></div>
+<div class="fl">
+<span id="sf" class="fl" style="margin:0"></span>
+<select id="cat"><option value="all">كل التصنيفات</option></select>
+</div></div>
+
+<div id="grid"></div>
+<div id="emp"><h3 id="et"></h3><p id="ed" style="font-size:14px;margin-top:4px"></p>
+<div class="r"><button onclick="openM(null,'library')">إضافة للمكتبة</button><button class="p" onclick="openM(null,'wishlist')">إضافة لقائمة الشراء</button></div></div>
+</main>
+
+<div id="md"><form id="f">
+<h3 id="mt">إضافة كتاب</h3>
+<input type="hidden" id="id">
+<label>القائمة<select id="lt"><option value="library">📚 في المكتبة</option><option value="wishlist">🛒 قائمة الشراء</option><option value="borrowed">🤝 استعارة</option></select></label>
+<div id="dup"></div>
+<label>اسم الكتاب *<input id="ti" required></label>
+<div class="g2">
+<label>المؤلف *<input id="au" required></label>
+<label>التصنيف<select id="ca"></select></label>
+</div>
+<div id="x-library" class="g2">
+<label><span class="lbl">مكان الكتاب (الرف)</span><input id="lo"></label>
+<label>حالة القراءة<select id="st"></select></label>
+</div>
+<div id="x-wishlist" class="g2 hid">
+<label>الأولوية<select id="pr"></select></label>
+<label>السعر / دار النشر<input id="pc"></label>
+</div>
+<div id="x-borrowed" class="g2 hid">
+<label>نوع الاستعارة<select id="bt"></select></label>
+<label>اسم الشخص<input id="pe"></label>
+<label>التاريخ<input type="date" id="bd"></label>
+<label>مكانه الأصلي عندك<input id="lo2"></label>
+</div>
+<label>ملاحظات<textarea id="no" rows="2"></textarea></label>
+<div class="r"><button type="button" onclick="closeM()" style="background:#e2e8f0;color:var(--tx)">إلغاء</button><button class="p" style="background:var(--t)">حفظ</button></div>
+</form></div>
+<div id="lg" class="hid" style="position:fixed;inset:0;background:#f6f8f8;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px"><div class="box" style="width:100%;max-width:380px;display:grid;gap:10px"><h3>📚 تسجيل الدخول للمزامنة</h3><p style="font-size:13px;color:var(--mu)">استخدم نفس البريد وكلمة المرور على كل أجهزتك.</p><input id="lem" type="email" placeholder="البريد الإلكتروني" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px"><input id="lpw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px"><div id="lerr" style="color:#b91c1c;font-size:13px"></div><div class="r"><button style="background:var(--t)" onclick="doLogin(false)">دخول</button><button class="p" onclick="doLogin(true)">إنشاء حساب</button></div></div></div>
+<div id="to"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const K='maktabati_books_v1';
+const LIST={library:'في المكتبة',wishlist:'قائمة الشراء',borrowed:'الاستعارة'};
+const ST={unread:'لم يقرأ بعد',reading:'أقرأه حالياً',read:'تمت قراءته'};
+const PR={high:'عاجلة',medium:'متوسطة',low:'لاحقاً'};
+const BT={lent_out:'أعرته لغيري',borrowed_from:'استعرته من غيري'};
+const CATS=['روايات وأدب','تاريخ','تطوير ذات','علوم ومعرفة','ديني','تقنية وبرمجة','أخرى'];
+const COL={library:'var(--t)',wishlist:'var(--a)',borrowed:'var(--i)'};
+let B=[],tab='library',sf='all',mem=null;
+
+function load(){try{B=JSON.parse(localStorage.getItem(K))||[]}catch(e){B=mem||[]}}
+function save(){try{localStorage.setItem(K,JSON.stringify(B))}catch(e){mem=B;toast('تعذر الحفظ الدائم في هذا المتصفح')}}
+const norm=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u065F]/g,'').trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('to');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000)}
+const opts=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const hay=b=>[b.title,b.author,b.location,b.person].map(norm).join(' ');
+
+function init(){
+  $('ca').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+  $('cat').innerHTML='<option value="all">كل التصنيفات</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+  $('st').innerHTML=opts(ST);$('pr').innerHTML=opts(PR);$('pr').value='medium';$('bt').innerHTML=opts(BT);
+  $('sf').innerHTML=['all',...Object.keys(ST)].map(k=>`<button data-s="${k}" class="${k=='all'?'on':''}">${k=='all'?'الكل':ST[k]} (<span id="s-${k}">0</span>)</button>`).join('');
+  load();render();
+}
+
+function render(){
+  const raw=$('q').value.trim(),q=norm(raw),cat=$('cat').value;
+  const lib=B.filter(b=>b.listType=='library');
+  for(const k of Object.keys(LIST))$('n-'+k).textContent=B.filter(b=>b.listType==k).length;
+  $('s-all').textContent=lib.length;for(const k in ST)$('s-'+k).textContent=lib.filter(b=>b.status==k).length;
+  $('sf').classList.toggle('hid',tab!='library');
+  const ban=$('ban');
+  if(q){
+    const m=B.filter(b=>hay(b).includes(q));
+    ban.classList.remove('hid');
+    if(m.length){ban.className='ok';ban.textContent='موجود في: '+Object.keys(LIST).filter(k=>m.some(b=>b.listType==k)).map(k=>`${LIST[k]} (${m.filter(b=>b.listType==k).length})`).join(' • ')}
+    else{ban.className='no';ban.textContent='غير مسجل في أي قائمة'}
+  }else ban.classList.add('hid');
+  const list=B.filter(b=>b.listType==tab&&(!q||hay(b).includes(q))&&(tab!='library'||sf=='all'||b.status==sf)&&(cat=='all'||b.category==cat));
+  $('grid').innerHTML=list.map(card).join('');
+  $('emp').style.display=list.length?'none':'block';
+  if(!list.length){
+    $('et').textContent=raw?`لا نتائج لـ "${raw}" في هذا القسم`:`${LIST[tab]}: لا توجد كتب بعد`;
+    $('ed').textContent=raw?'يمكنك إضافته الآن.':'اضغط "إضافة كتاب" أو استورد ملفاً.';
+  }
+}
+
+function card(b){
+  let bd='',dt='',mv='';
+  if(b.listType=='library'){bd=`<span class="bd">${ST[b.status]||ST.unread}</span>`;if(b.location)dt=`📍 ${esc(b.location)}`}
+  else if(b.listType=='wishlist'){bd=`<span class="bd a">${PR[b.priority]||PR.medium}</span>`;if(b.price)dt=`🏷️ ${esc(b.price)}`;mv='<button class="mv" data-a="mv">✔ تم الشراء</button>'}
+  else{const lent=b.borrowType!='borrowed_from';bd=`<span class="bd i">${lent?'مُعار لغيري':'مستعار من غيري'}</span>`;
+    dt=`👤 ${lent?'عند':'من'}: ${esc(b.person||'غير محدد')}`+(b.date?`<br>📅 ${esc(b.date)}`:'')+(b.location?`<br>📍 مكانه الأصلي: ${esc(b.location)}`:'');
+    if(lent)mv='<button class="mv" data-a="mv">↩ تم الإرجاع</button>'}
+  return `<div class="c ${b.listType}" data-id="${b.id}"><div class="r"><span class="bd">${esc(b.category||'أخرى')}</span>${bd}</div><h3>${esc(b.title)}</h3><div class="au">✍️ ${esc(b.author)}</div>${dt?`<div class="dt">${dt}</div>`:''}${b.notes?`<div class="nt">"${esc(b.notes)}"</div>`:''}<div class="ac"><span>${mv}</span><span><button data-a="ed">✏️</button> <button data-a="del">🗑️</button></span></div></div>`;
+}
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach(x=>{const on=x.dataset.t==tab;x.classList.toggle('on',on);x.style.background=on?COL[tab]:'none'});render()};
+$('sf').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=b.dataset.s;
+  document.querySelectorAll('#sf button').forEach(x=>x.classList.toggle('on',x.dataset.s==sf));render()};
+$('q').oninput=render;$('cat').onchange=render;
+$('grid').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;
+  const id=btn.closest('.c').dataset.id,b=B.find(x=>x.id==id);if(!b)return;
+  if(btn.dataset.a=='ed')openM(b);
+  else if(btn.dataset.a=='del'){if(confirm(`حذف "${b.title}"؟ لا يمكن التراجع.`)){B=B.filter(x=>x.id!=id);save();cloudDel(id);render();toast('تم الحذف')}}
+  else if(btn.dataset.a=='mv'){const w=b.listType=='wishlist';b.listType='library';if(w)b.status='unread';
+    delete b.person;delete b.date;delete b.borrowType;b.updatedAt=Date.now();save();cloudPut(b);render();toast('تم النقل إلى المكتبة')}};
+
+function fields(){const t=$('lt').value;
+  for(const k in LIST)$('x-'+k).classList.toggle('hid',k!=t);}
+$('lt').onchange=fields;
+function openM(b,t){
+  $('f').reset();$('id').value=b?b.id:'';$('dup').style.display='none';
+  $('lt').value=b?b.listType:(t||tab);fields();
+  $('mt').textContent=b?'تعديل الكتاب':'إضافة كتاب';
+  if(b){$('ti').value=b.title;$('au').value=b.author;$('ca').value=b.category||'أخرى';$('lo').value=b.location||'';$('lo2').value=b.location||'';
+    $('st').value=b.status||'unread';$('pr').value=b.priority||'medium';$('pc').value=b.price||'';$('bt').value=b.borrowType||'lent_out';
+    $('pe').value=b.person||'';$('bd').value=b.date||'';$('no').value=b.notes||''}
+  else if($('q').value.trim())$('ti').value=$('q').value.trim();
+  $('md').classList.add('on');chkDup();setTimeout(()=>$('ti').focus(),50);
+}
+function closeM(){$('md').classList.remove('on')}
+$('md').onclick=e=>{if(e.target==$('md'))closeM()};
+function chkDup(){const v=norm($('ti').value),id=$('id').value,w=$('dup');
+  const d=v.length>1&&B.find(b=>b.id!=id&&norm(b.title).includes(v));
+  if(d){w.style.display='block';w.textContent=`تنبيه: "${d.title}" (${d.author}) مسجل في ${LIST[d.listType]}${d.location?' • '+d.location:''}`}else w.style.display='none'}
+$('ti').oninput=chkDup;
+
+$('f').onsubmit=e=>{e.preventDefault();
+  const t=$('lt').value,id=$('id').value;
+  const d={listType:t,title:$('ti').value.trim(),author:$('au').value.trim(),category:$('ca').value,
+    location:(t=='borrowed'?$('lo2').value:$('lo').value).trim(),status:$('st').value,priority:$('pr').value,price:$('pc').value.trim(),
+    borrowType:$('bt').value,person:$('pe').value.trim(),date:$('bd').value,notes:$('no').value.trim(),updatedAt:Date.now()};
+  let bk=d;if(id){bk=B.find(b=>b.id==id);Object.assign(bk,d)}else{d.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);d.createdAt=Date.now();B.unshift(d)}
+  save();cloudPut(bk);closeM();render();toast(id?'تم التحديث':'تمت الإضافة');
+};
+
+/* تصدير واستيراد */
+const HEAD=['القائمة','اسم الكتاب','المؤلف','التصنيف','المكان','حالة القراءة','الأولوية','السعر / دار النشر','نوع الاستعارة','الشخص','التاريخ','ملاحظات'];
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function exp(kind){
+  if(!B.length)return toast('لا توجد بيانات لتصديرها');
+  const day=new Date().toISOString().slice(0,10);
+  if(kind=='json')return dl(`مكتبتي_${day}.json`,JSON.stringify(B),'application/json');
+  const rows=B.map(b=>[LIST[b.listType],b.title,b.author,b.category,b.location,b.listType=='library'?ST[b.status]:'',b.listType=='wishlist'?PR[b.priority]:'',b.price,b.listType=='borrowed'?BT[b.borrowType]:'',b.person,b.date,b.notes]);
+  const csv=[HEAD,...rows].map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  dl(`مكتبتي_${day}.csv`,'\uFEFF'+csv,'text/csv;charset=utf-8');toast('تم التصدير، افتحه في Excel');
+}
+function parseCSV(t){const r=[];let row=[],c='',q=false;t=t.replace(/^\uFEFF/,'');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}
+    else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);c='';r.push(row);row=[]}else c+=ch}
+  if(c||row.length){row.push(c);r.push(row)}return r.filter(x=>x.some(v=>v.trim()))}
+const rev=(o,v)=>Object.keys(o).find(k=>o[k]==v);
+$('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{
+    let add=[];
+    if(f.name.toLowerCase().endsWith('.json')){add=JSON.parse(rd.result)}
+    else{const rows=parseCSV(rd.result),h=rows.shift();const ix=n=>h.indexOf(n);
+      add=rows.map(r=>{const g=n=>(r[ix(n)]||'').trim();return{listType:rev(LIST,g('القائمة'))||'library',title:g('اسم الكتاب'),author:g('المؤلف')||'غير محدد',category:g('التصنيف')||'أخرى',location:g('المكان'),
+        status:rev(ST,g('حالة القراءة'))||'unread',priority:rev(PR,g('الأولوية'))||'medium',price:g('السعر / دار النشر'),borrowType:rev(BT,g('نوع الاستعارة'))||'lent_out',person:g('الشخص'),date:g('التاريخ'),notes:g('ملاحظات')}})}
+    let n=0;const seen=new Set(B.map(b=>norm(b.title)+'|'+norm(b.author)+'|'+b.listType));
+    add.forEach(b=>{if(!b||!b.title)return;const k=norm(b.title)+'|'+norm(b.author)+'|'+b.listType;if(seen.has(k))return;seen.add(k);
+      b.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)+n;b.createdAt=Date.now()+n;B.push(b);cloudPut(b);n++});
+    save();render();toast(`تم استيراد ${n} كتاب`);
+  }catch(err){toast('تعذر قراءة الملف')}e.target.value=''};
+  rd.readAsText(f,'utf-8')};
+
+const cloudPut=b=>window.cloud&&window.cloud.put(b),cloudDel=id=>window.cloud&&window.cloud.del(id);
+window.getBooks=()=>B;window.setBooks=l=>{B=l;try{localStorage.setItem(K,JSON.stringify(B))}catch(e){}render()};
+function net(){if(window.cloudOn)return;$('net').textContent=navigator.onLine?'يعمل بدون إنترنت ✓':'بدون إنترنت ✓'}
+addEventListener('online',net);addEventListener('offline',net);
+init();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+<script type="module">
+import {cfg} from './firebase-config.js';
+const g=id=>document.getElementById(id);
+if(!cfg||!cfg.apiKey){g('net').textContent='محلي فقط (المزامنة غير مفعّلة)'}
+else try{
+ const V='https://www.gstatic.com/firebasejs/11.6.1/';
+ const [A,Au,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+ const app=A.initializeApp(cfg),auth=Au.getAuth(app);
+ const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+ window.cloudOn=true;let col,unsub,pend=false;
+ const stat=()=>{g('net').textContent=!navigator.onLine?'بدون إنترنت • محفوظ محلياً':pend?'جاري المزامنة…':'متزامن ✓'};
+ addEventListener('online',stat);addEventListener('offline',stat);
+ window.cloud={put:b=>col&&F.setDoc(F.doc(col,b.id),b).catch(console.error),del:id=>col&&F.deleteDoc(F.doc(col,id)).catch(console.error)};
+ const ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/invalid-email':'البريد غير صالح','auth/email-already-in-use':'البريد مسجل مسبقاً، اضغط دخول','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/operation-not-allowed':'فعّل Email/Password في Firebase','auth/network-request-failed':'لا يوجد اتصال بالإنترنت'};
+ window.doLogin=async isNew=>{g('lerr').textContent='';
+  try{await (isNew?Au.createUserWithEmailAndPassword:Au.signInWithEmailAndPassword)(auth,g('lem').value.trim(),g('lpw').value)}
+  catch(x){g('lerr').textContent=ERR[x.code]||('تعذر الدخول: '+x.code)}};
+ window.cloudOut=()=>Au.signOut(auth).then(()=>setBooks([]));
+ Au.onAuthStateChanged(auth,u=>{
+  if(unsub)unsub();
+  g('lg').classList.toggle('hid',!!u);g('lgo').classList.toggle('hid',!u);
+  if(!u){col=null;return}
+  col=F.collection(db,'users',u.uid,'books');const key='maktabati_synced_'+u.uid;
+  unsub=F.onSnapshot(col,s=>{
+   const list=s.docs.map(d=>d.data());
+   if(!localStorage.getItem(key)){const ids=new Set(list.map(b=>b.id));getBooks().forEach(b=>{if(!ids.has(b.id)){window.cloud.put(b);list.push(b)}});localStorage.setItem(key,'1')}
+   list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));setBooks(list);pend=s.metadata.hasPendingWrites;stat();
+  },err=>{console.error(err);g('net').textContent='خطأ مزامنة: '+err.code});
+ });
+}catch(e){console.error(e);g('net').textContent='المزامنة تحتاج اتصالاً بالإنترنت أول مرة'}
+</script>
+</body>
+</html>
